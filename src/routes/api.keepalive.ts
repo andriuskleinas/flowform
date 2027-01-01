@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { supabase } from "@/integrations/supabase/client";
 
-// Keep-alive for the free-tier Supabase project, hit once a day by Vercel Cron
-// (registered in vite.config.ts under nitro.vercel.config.crons). It's the
+// Keep-alive for the free-tier Supabase project, hit three times a day by Vercel
+// Cron (registered in vite.config.ts under nitro.vercel.config.crons). It's the
 // second, independent pinger next to the GitHub Action, so neither scheduler
 // failing on its own can let the project pause.
 //

@@ -18,12 +18,18 @@ export default defineConfig({
       // Recovers from h3 swallowing an in-handler throw into a generic JSON 500 —
       // see src/lib/nitro-error-handler.ts for details.
       errorHandler: "./src/lib/nitro-error-handler.ts",
-      // Daily Supabase keep-alive (see src/routes/api.keepalive.ts). Nitro writes
+      // Supabase keep-alive (see src/routes/api.keepalive.ts). Three daily entries,
+      // because Supabase wants a few requests a day and Vercel's Hobby plan limits
+      // each cron to one run a day. Nitro writes
       // Vercel's Build Output config itself, so crons go here, not vercel.json.
       vercel: {
         config: {
           version: 3,
-          crons: [{ path: "/api/keepalive", schedule: "41 11 * * *" }],
+          crons: [
+            { path: "/api/keepalive", schedule: "41 3 * * *" },
+            { path: "/api/keepalive", schedule: "41 11 * * *" },
+            { path: "/api/keepalive", schedule: "41 19 * * *" },
+          ],
         },
       },
       routeRules: {
